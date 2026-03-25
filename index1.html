@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic ERP Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Main Navigation/Header -->
+        <header class="glass-panel main-header">
+            <div class="header-title">
+                <i class="fa-solid fa-video camera-icon"></i>
+                <h1>Smart Traffic Monitoring</h1>
+            </div>
+            <div class="header-status">
+                <span class="live-indicator"></span>
+                <span id="currentTime">Live: 00:00:00</span>
+            </div>
+        </header>
+
+        <!-- Dynamic Statistics Row -->
+        <div class="stats-grid">
+            <!-- Card 1 -->
+            <div class="stat-card glass-panel">
+                <div class="stat-icon purple"><i class="fa-solid fa-car"></i></div>
+                <div class="stat-content">
+                    <h3>Total Cars Today</h3>
+                    <div class="stat-value" id="totalCars">0</div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="stat-card glass-panel">
+                <div class="stat-icon blue"><i class="fa-solid fa-gauge-high"></i></div>
+                <div class="stat-content">
+                    <h3>Avg Speed (5 min)</h3>
+                    <div class="stat-value"><span id="avgSpeed">0</span> <span class="unit">km/h</span></div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="stat-card glass-panel" id="trafficStatusCard">
+                <div class="stat-icon green" id="statusIcon"><i class="fa-solid fa-road-circle-check"></i></div>
+                <div class="stat-content">
+                    <h3>Traffic Status</h3>
+                    <div class="stat-value text-status" id="trafficStatus">Flowing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Area -->
+        <div class="charts-grid">
+            <!-- Chart 1: Average Speed Log -->
+            <div class="chart-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> Speed Trend (km/h)</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="speedChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Vehicle Classification -->
+            <div class="chart-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Vehicle Types</h2>
+                </div>
+                <div class="chart-container doughnut-container">
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Camera Feed Logs -->
+        <div class="logs-panel glass-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-list"></i> Recent Camera Detections</h2>
+            </div>
+            <div class="table-container">
+                <table id="logsTable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Vehicle Type</th>
+                            <th>Detected Speed (km/h)</th>
+                            <th>Flow Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsBody">
+                        <!-- Rows dynamically injected via app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
